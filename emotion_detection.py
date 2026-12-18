@@ -1,14 +1,8 @@
-import watson_nlp
+import requests
 
-def detect_emotion(text_to_analyze):
-    # Load the pre-trained emotion workflow model for English
-    emotion_model = watson_nlp.load('emotion_aggregated-workflow_en_stock')
-    
-    # Run the emotion prediction model on the input text
-    emotion_result = emotion_model.run(text_to_analyze)
-    
-    # Extract the emotion prediction dictionary
-    # The output typically includes scores for anger, disgust, fear, joy, and sadness
-    formatted_output = emotion_result.to_dict()
-    
-    return formatted_output
+def emotion_detector(text_to_analyse):
+    url = 'https://sn-watson-emotion.labs.skills.network/v1/watson.runtime.nlp.v1/NlpService/EmotionPredict'
+    myobj = { "raw_document": { "text": text_to_analyse } }
+    header = {"grpc-metadata-mm-model-id": "emotion_aggregated-workflow_lang_en_stock"}
+    response = requests.post(url, json=myobj, headers=header)
+    return response.text
